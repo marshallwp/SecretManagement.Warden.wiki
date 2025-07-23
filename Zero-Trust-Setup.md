@@ -1,0 +1,7 @@
+Mentioned this in [a discussion](https://github.com/marshallwp/SecretManagement.Warden/discussions/12#discussioncomment-13697310) but figured I'd add it to the wiki to make it more visible.
+
+One way to create a Zero Trust setup for unattended vault usage (without using BitWarden Secrets Manager) is to use a dedicated automation account that has read-only access to a dedicated collection in an organization. Organizations let you share secrets between users and organization secrets can be part of _multiple_ collections. Meaning you can add only the credentials the account needs to its collection without otherwise changing the location of secrets or access that other users have to them.
+
+If you go this route, I strongly suggest enabling Administrative Password Reset for automation accounts and never storing secrets in their personal vaults (or disabling them altogether).  You will need an email for each automation account during the initial sign-up and to accept the invitation to the organization, but this can be a dedicated account, an email list, or even one of those ephemeral email accounts that only lasts a few minutes.
+
+Sign-in would be handled via API Key, and unlocking the vault can be handled via [Automated Unlocking](https://github.com/marshallwp/SecretManagement.Warden/wiki#automated-unlocking).
